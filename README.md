@@ -177,3 +177,35 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 <sub>Made with ❤️ by xushier</sub>
 
 </div>
+
+<!-- hd-icons:start -->
+
+## 图标总览
+
+共 **1816** 个图标 · 由 HD-Icons Studio 自动生成
+
+| 分类 | 数量 |
+| --- | --- |
+| 圆角矩形 | 1086 |
+| 圆形 | 126 |
+| 矢量 | 604 |
+
+### 圆角矩形
+
+![圆角矩形图标预览](docs/preview/border-radius.png)
+![圆角矩形图标预览](docs/preview/border-radius-2.png)
+![圆角矩形图标预览](docs/preview/border-radius-3.png)
+![圆角矩形图标预览](docs/preview/border-radius-4.png)
+![圆角矩形图标预览](docs/preview/border-radius-5.png)
+
+### 圆形
+
+![圆形图标预览](docs/preview/circle.png)
+
+### 矢量
+
+![矢量图标预览](docs/preview/svg.png)
+![矢量图标预览](docs/preview/svg-2.png)
+![矢量图标预览](docs/preview/svg-3.png)
+
+<!-- hd-icons:end -->
