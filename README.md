@@ -82,27 +82,26 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 
 > 如无响应，请开启代理环境，或使用 [HD-Icons-docker](https://github.com/xushier/HD-Icons-docker) 自行部署。
 
-## 🖼️ 图标预览
+<!-- hd-icons:start -->
 
-<details open>
-<summary>📦 圆角矩形（<!--ICONS:radius-->1085<!--/ICONS:radius-->）</summary>
-<div align="center">
-  <img src="_icons-radius.jpg" alt="圆角矩形图标预览" width="90%">
-</div>
-</details>
+## 图标预览
 
-<details open>
-<summary>⭕ 圆形（<!--ICONS:circle-->126<!--/ICONS:circle-->）</summary>
-<div align="center">
-  <img src="_icons-circle.jpg" alt="圆形图标预览" width="90%">
-</div>
-</details>
+<p align="center">
+  <img src="docs/preview/icons.png" alt="图标预览" width="100%" />
+</p>
 
-<details open>
-<summary>🎨 SVG 矢量（<!--ICONS:svg-->604<!--/ICONS:svg-->）</summary>
-<div align="center">
-  <img src="_icons-svg.jpg" alt="SVG 图标预览" width="90%">
-</div>
+共 **1816** 个图标 · 由 iCon Studio 自动生成
+
+| 分类 | 目录 | 数量 |
+| --- | --- | --- |
+| 圆角矩形 | `border-radius/` | 1086 |
+| 圆形 | `circle/` | 126 |
+| 矢量 | `svg/` | 604 |
+
+> 预览图、统计与清单会在「重建 README 与合图」时自动更新。
+
+<!-- hd-icons:end -->
+
 </details>
 
 ## 🎯 请求与贡献图标
@@ -177,35 +176,3 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 <sub>Made with ❤️ by xushier</sub>
 
 </div>
-
-<!-- hd-icons:start -->
-
-## 图标总览
-
-共 **1816** 个图标 · 由 HD-Icons Studio 自动生成
-
-| 分类 | 数量 |
-| --- | --- |
-| 圆角矩形 | 1086 |
-| 圆形 | 126 |
-| 矢量 | 604 |
-
-### 圆角矩形
-
-![圆角矩形图标预览](docs/preview/border-radius.png)
-![圆角矩形图标预览](docs/preview/border-radius-2.png)
-![圆角矩形图标预览](docs/preview/border-radius-3.png)
-![圆角矩形图标预览](docs/preview/border-radius-4.png)
-![圆角矩形图标预览](docs/preview/border-radius-5.png)
-
-### 圆形
-
-![圆形图标预览](docs/preview/circle.png)
-
-### 矢量
-
-![矢量图标预览](docs/preview/svg.png)
-![矢量图标预览](docs/preview/svg-2.png)
-![矢量图标预览](docs/preview/svg-3.png)
-
-<!-- hd-icons:end -->
