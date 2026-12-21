@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="hd-icons.png" alt="HD-Icons" width="160">
+  <img src="docs/images/hd-icons.png" alt="HD-Icons" width="160">
 
 # HD-Icons
 
@@ -8,12 +8,22 @@
 1024×1024 超清导出 · TinyPNG 无损压缩 · 圆角矩形 / 圆形 / SVG 三种风格
 
 [![GitHub stars](https://img.shields.io/github/stars/xushier/HD-Icons?style=flat-square&logo=github&color=ff6b6b)](https://github.com/xushier/HD-Icons/stargazers)
-[![License](https://img.shields.io/github/license/xushier/HD-Icons?style=flat-square&color=96ceb4)](https://github.com/xushier/HD-Icons/blob/master/LICENSE)
+[![License](https://img.shields.io/github/license/xushier/HD-Icons?style=flat-square&color=96ceb4)](https://github.com/xushier/HD-Icons/blob/main/LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/xushier/HD-Icons?style=flat-square&color=6c5ce7)](https://github.com/xushier/HD-Icons/commits/main)
 [![jsDelivr hits](https://data.jsdelivr.com/v1/package/gh/xushier/HD-Icons/badge?style=rounded)](https://www.jsdelivr.com/package/gh/xushier/HD-Icons)
 
-**共 <!--ICONS:total-->1815<!--/ICONS:total--> 个图标，持续更新中**
+**共 <!--ICONS:total-->1816<!--/ICONS:total--> 个图标，持续更新中**
 </div>
+
+<p align="center">
+  <a href="#-特性">特性</a> ·
+  <a href="#-图标统计">图标统计</a> ·
+  <a href="#-使用">使用</a> ·
+  <a href="#-图标预览">图标预览</a> ·
+  <a href="#-请求与贡献图标">贡献图标</a> ·
+  <a href="#-适用场景">适用场景</a> ·
+  <a href="#-社区">社区</a>
+</p>
 
 ---
 
@@ -22,13 +32,13 @@
 - **超清分辨率** — 所有 PNG 均为 1024×1024，任意缩放依旧锐利
 - **无损压缩** — 每张图标经 TinyPNG 压缩，体积更小、画质不变
 - **三种风格** — 圆角矩形、圆形（PNG）与矢量（SVG），命名一一对应
-- **自动构建** — 新图标入库后，索引、预览图、数量统计全部自动更新
+- **自动构建** — 新图标入库后，索引与数量统计自动更新
 
 ## 📊 图标统计
 
 | 风格 | 目录 | 数量 |
 |------|------|------|
-| 📦 圆角矩形 | `border-radius/` | <!--ICONS:radius-->1085<!--/ICONS:radius--> |
+| 📦 圆角矩形 | `border-radius/` | <!--ICONS:radius-->1086<!--/ICONS:radius--> |
 | ⭕ 圆形 | `circle/` | <!--ICONS:circle-->126<!--/ICONS:circle--> |
 | 🎨 SVG 矢量 | `svg/` | <!--ICONS:svg-->604<!--/ICONS:svg--> |
 
@@ -43,7 +53,7 @@
 
 | 日间模式 | 夜间模式 |
 |----------|----------|
-| <img src="day.png" alt="日间模式" width="380"> | <img src="night.png" alt="夜间模式" width="380"> |
+| <img src="docs/images/day.png" alt="日间模式" width="380"> | <img src="docs/images/night.png" alt="夜间模式" width="380"> |
 
 </details>
 
@@ -52,7 +62,7 @@
 
 | 移动端自适应 | 一键复制地址 | 自定义上传 |
 |----------|----------|----------|
-| <img src="mobile.png" alt="移动端" height="300"> | <img src="copy.png" alt="一键复制" height="300"> | <img src="upload.png" alt="自定义上传" height="300"> |
+| <img src="docs/images/mobile.png" alt="移动端" height="300"> | <img src="docs/images/copy.png" alt="一键复制" height="300"> | <img src="docs/images/upload.png" alt="自定义上传" height="300"> |
 
 </details>
 
@@ -84,13 +94,16 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 
 <!-- hd-icons:start -->
 
-## 图标预览
+## ✨ 图标预览
+
+<details>
+<summary>点击展开图标预览（共 1816 个）</summary>
 
 <p align="center">
   <img src="docs/preview/icons.png" alt="图标预览" width="100%" />
 </p>
 
-共 **1816** 个图标 · 由 iCon Studio 自动生成
+</details>
 
 | 分类 | 目录 | 数量 |
 | --- | --- | --- |
@@ -98,20 +111,18 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 | 圆形 | `circle/` | 126 |
 | 矢量 | `svg/` | 604 |
 
-> 预览图、统计与清单会在「重建 README 与合图」时自动更新。
-
 <!-- hd-icons:end -->
 
-</details>
-
-## 🎯 请求与贡献图标
+## 📥 请求与贡献图标
 
 - 缺少你需要的图标？[提交 Issue](https://github.com/xushier/HD-Icons/issues/new/choose) 即可
-- 想贡献图标？Fork 本仓库，把做好的图标（1024×1024 PNG 或 SVG）放进 `inbox/` 对应子目录，提交 PR，压缩入库、索引更新、预览图生成全部自动完成
+- 想贡献图标？Fork 本仓库，把做好的图标（1024×1024 PNG 或 SVG）放进 `inbox/` 对应子目录，提交 PR，压缩入库与索引更新自动完成
 - 命名规范：小写英文单词 + 连字符 + 序号，如 `google-map-1.png`
 
+## 🎯 适用场景
+
 <details open>
-<summary>📖 适用场景</summary>
+<summary>点击展开：已适配的仪表盘与应用</summary>
 
 本项目最初为 Unraid Docker 容器图标展示而设计，现已扩展支持多种仪表盘应用、部分 App 及其他用途：
 
@@ -128,8 +139,10 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 
 </details>
 
+## 💬 社区
+
 <details open>
-<summary>💬 社区</summary>
+<summary>点击展开：交流方式</summary>
 
 | 平台 | 账号/群组 | 链接 |
 |------|-----------|------|
@@ -139,6 +152,21 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 | **微信群** | dxyxddsbds（备注加群） | 📱 添加微信入群 |
 
 </details>
+
+## 📂 仓库结构
+
+```text
+HD-Icons/
+├── border-radius/    # 圆角矩形 PNG 图标
+├── circle/           # 圆形 PNG 图标
+├── svg/              # SVG 矢量图标
+├── inbox/            # 待入库的新图标（提交 PR 放在这里）
+├── docs/
+│   ├── images/       # README 使用的 Logo 与功能截图
+│   └── preview/      # 图标总览图
+├── icons.json        # 图标索引，供站点与 App 读取
+└── README.md
+```
 
 ## 🤝 支持与赞助
 
@@ -156,8 +184,10 @@ https://raw.githubusercontent.com/xushier/HD-Icons/main/icons.json
 
 </div>
 
+## 📜 免责声明
+
 <details>
-<summary>📜 免责声明</summary>
+<summary>点击展开</summary>
 
 > ⚖️ **法律声明**：本仓库中图像的（几乎）所有产品名称、商标和注册商标均为其各自所有者的财产。仪表盘导航用户仅将本仓库中的所有图像用于识别目的。
 >

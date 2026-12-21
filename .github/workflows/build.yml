@@ -28,14 +28,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 安装依赖
-        run: |
-          pip install Pillow
-          if ! command -v rsvg-convert >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq librsvg2-bin
-          fi
-
       - name: 构建
         id: build
         env:

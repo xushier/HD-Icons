@@ -9,14 +9,12 @@ HD-Icons 一键构建脚本（本地 / GitHub Actions 通用）
   3. 分发入库：inbox 文件移入对应目录，重名按"同前缀最大序号+1"自动改名
   4. 全量重建 icons.json（输出格式与历史版本完全一致）
   5. 更新 README.md 中的数量标记 <!--ICONS:xxx-->
-  6. 重新生成三张合并预览图（_icons-radius.jpg / _icons-circle.jpg / _icons-svg.jpg）
 
 用法：
   python scripts/build.py --repo .
 
 环境变量：
   TINYPNG_KEY    TinyPNG API 密钥（inbox 有 PNG 时必需；GitHub 上配置为 Secret）
-  HDICONS_FONT   预览图标签字体路径（可选，默认自动查找）
 """
 
 import argparse
@@ -25,9 +23,7 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
-import tempfile
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -40,19 +36,6 @@ IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".svg", ".gif"}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NUM_SUFFIX_RE = re.compile(r"-\d+$")
 README_MARKER_RE = re.compile(r"(<!--ICONS:(\w+)-->)(.*?)(<!--/ICONS:\2-->)")
-
-# 预览图排版参数
-PREVIEW = {
-    "icon": 128,        # 单个图标缩略尺寸
-    "cols": 15,         # 每行图标数
-    "gap_x": 30,        # 水平间距
-    "gap_y": 62,        # 垂直间距（含文件名文字区域）
-    "pad": 20,          # 四周留白
-    "text_size": 17,    # 文件名字号
-    "bg": (244, 246, 249),
-    "fg": (62, 66, 72),
-}
-
 
 def log(msg):
     print(msg, flush=True)
@@ -228,123 +211,6 @@ def update_readme(repo, counts):
     readme.write_text(README_MARKER_RE.sub(repl, text), encoding="utf-8")
 
 
-# ---------------------------------------------------------------- 6. 预览图
-
-def load_font(size):
-    from PIL import ImageFont
-    candidates = [
-        os.environ.get("HDICONS_FONT"),
-        str(Path(__file__).resolve().parent / "fonts" / "DejaVuSans.ttf"),
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "C:/Windows/Fonts/segoeui.ttf",
-        "C:/Windows/Fonts/arial.ttf",
-    ]
-    for c in candidates:
-        if c and Path(c).is_file():
-            try:
-                return ImageFont.truetype(c, size)
-            except OSError:
-                pass
-    warn("未找到可用字体，预览图将使用默认位图字体")
-    return ImageFont.load_default()
-
-
-def rasterize_svg(svg_path, size, cache_dir):
-    """把 SVG 光栅化为 PNG（依次尝试 rsvg-convert / resvg / cairosvg），失败返回 None。"""
-    out = cache_dir / (svg_path.stem + ".png")
-    if out.exists():
-        return out
-    cmds = []
-    if shutil.which("rsvg-convert"):
-        cmds.append(["rsvg-convert", "-w", str(size), "-h", str(size),
-                     "-o", str(out), str(svg_path)])
-    if shutil.which("resvg"):
-        cmds.append(["resvg", "--width", str(size), "--height", str(size),
-                     str(svg_path), str(out)])
-    for cmd in cmds:
-        try:
-            if subprocess.run(cmd, capture_output=True, timeout=60).returncode == 0 \
-                    and out.exists():
-                return out
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-    try:
-        import cairosvg
-        cairosvg.svg2png(url=str(svg_path), write_to=str(out),
-                         output_width=size, output_height=size)
-        if out.exists():
-            return out
-    except Exception:
-        pass
-    return None
-
-
-def merge_preview(repo, folder, out_name):
-    """把目录内全部图标合并为一张带文件名标注的 JPEG 预览图。"""
-    from PIL import Image, ImageDraw
-    import textwrap
-
-    src = repo / folder
-    files = sorted(f for f in src.iterdir()
-                   if f.is_file() and f.suffix.lower() in IMAGE_EXTS)
-    if not files:
-        warn(f"{folder}/ 为空，跳过预览图 {out_name}")
-        return
-
-    font = load_font(PREVIEW["text_size"])
-    cell_w = PREVIEW["icon"] + PREVIEW["gap_x"]
-    cell_h = PREVIEW["icon"] + PREVIEW["gap_y"]
-    rows = (len(files) + PREVIEW["cols"] - 1) // PREVIEW["cols"]
-    width = PREVIEW["cols"] * cell_w - PREVIEW["gap_x"] + 2 * PREVIEW["pad"]
-    height = rows * cell_h - PREVIEW["gap_y"] + 2 * PREVIEW["pad"]
-
-    sheet = Image.new("RGB", (width, height), PREVIEW["bg"])
-    draw = ImageDraw.Draw(sheet)
-
-    cache_dir = Path(tempfile.mkdtemp(prefix="hdicons_"))
-    skipped = 0
-    try:
-        for i, f in enumerate(files):
-            row, col = divmod(i, PREVIEW["cols"])
-            x = col * cell_w + PREVIEW["pad"]
-            y = row * cell_h + PREVIEW["pad"]
-
-            if f.suffix.lower() == ".svg":
-                raster = rasterize_svg(f, 512, cache_dir)
-                if raster is None:
-                    skipped += 1
-                    continue
-                f = raster
-            try:
-                icon = Image.open(f).convert("RGBA")
-            except OSError as e:
-                warn(f"无法读取 {f.name}：{e}")
-                skipped += 1
-                continue
-            icon = icon.resize((PREVIEW["icon"], PREVIEW["icon"]),
-                               Image.Resampling.LANCZOS)
-            sheet.paste(icon, (x, y), icon)
-
-            wrapped = "\n".join(textwrap.wrap(f.stem, width=16))
-            bbox = draw.textbbox((0, 0), wrapped, font=font)
-            text_w = bbox[2] - bbox[0]
-            draw.text((x + (PREVIEW["icon"] - text_w) // 2,
-                       y + PREVIEW["icon"] + 4),
-                      wrapped, font=font, fill=PREVIEW["fg"])
-    finally:
-        shutil.rmtree(cache_dir, ignore_errors=True)
-
-    rendered = len(files) - skipped
-    if rendered < len(files):
-        # 预览图必须包含全部图标，有遗漏时不覆盖已有图片，避免生成残缺预览
-        warn(f"{folder} 有 {skipped} 个文件未能渲染（SVG 光栅化不可用或文件损坏），"
-             f"本次跳过写入 {out_name}，保留现有版本")
-        return
-    out_path = repo / out_name
-    sheet.save(out_path, format="JPEG", quality=78, dpi=(128, 128))
-    log(f"  {out_name}: {len(files)} 个图标，{sheet.width}x{sheet.height}")
-
-
 # ---------------------------------------------------------------- 主流程
 
 def main():
@@ -355,7 +221,7 @@ def main():
     args = parser.parse_args()
     repo = Path(args.repo).resolve()
 
-    log("== 1/6 校验 inbox ==")
+    log("== 1/5 校验 inbox ==")
     errors, warnings, inbox_files = validate_inbox(repo)
     for w in warnings:
         warn(w)
@@ -374,28 +240,23 @@ def main():
         if not key:
             fail("inbox 中有 PNG 但未设置 TINYPNG_KEY"
                  "（GitHub 上需在 Settings -> Secrets 中配置）")
-        log("== 2/6 TinyPNG 无损压缩 ==")
+        log("== 2/5 TinyPNG 无损压缩 ==")
         compress_inbox(inbox_files, key)
     else:
-        log("== 2/6 跳过压缩（无 PNG 或指定 --skip-compress）==")
+        log("== 2/5 跳过压缩（无 PNG 或指定 --skip-compress）==")
 
-    log("== 3/6 分发入库 ==")
+    log("== 3/5 分发入库 ==")
     moved = dispatch(repo, inbox_files)
     for m in moved:
         log(f"  + {m}")
 
-    log("== 4/6 重建 icons.json ==")
+    log("== 4/5 重建 icons.json ==")
     counts = build_icons_json(repo)
     log(f"总数 {counts['total']}（圆角矩形 {counts['radius']} / "
         f"圆形 {counts['circle']} / SVG {counts['svg']}）")
 
-    log("== 5/6 更新 README 数量标记 ==")
+    log("== 5/5 更新 README 数量标记 ==")
     update_readme(repo, counts)
-
-    log("== 6/6 生成预览图 ==")
-    merge_preview(repo, "border-radius", "_icons-radius.jpg")
-    merge_preview(repo, "circle", "_icons-circle.jpg")
-    merge_preview(repo, "svg", "_icons-svg.jpg")
 
     gh_output = os.environ.get("GITHUB_OUTPUT")
     if gh_output:
